@@ -1,8 +1,29 @@
-from pydantic import BaseModel, Field
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class CourseCreate(BaseModel):
-    name: str
-    instructor: str
-    status: str = "Active"
-    hours: int = Field(gt=0)
+    model_config = ConfigDict(
+        str_strip_whitespace=True
+    )
+
+    name: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
+    instructor: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
+    status: Literal[
+        "Active",
+        "Completed"
+    ] = "Active"
+
+    hours: int = Field(
+        ge=1,
+        le=6
+    )
