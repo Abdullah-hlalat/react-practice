@@ -1,36 +1,19 @@
-# Course Management Project
+# Full-Stack Course Management Application
 
 A full-stack Course Management application built using React and FastAPI.
 
-## Project Features
+## Features
 
-- Display all courses
-- Retrieve a course by ID
-- Filter courses by instructor
-- Limit the number of returned courses
-- Create a new course
-- Update an existing course
-- Delete a course
-- Validate incoming data using Pydantic
-- Handle missing courses using HTTP 404 errors
-- Test API endpoints using Swagger UI
-- Connect the React frontend to the FastAPI backend
-
-## Technologies
-
-### Frontend
-
-- React
-- Vite
-- JavaScript
-- CSS
-
-### Backend
-
-- Python
-- FastAPI
-- Uvicorn
-- Pydantic
+- Display courses using GET
+- Add courses using POST
+- Edit courses using PUT
+- Delete courses using DELETE
+- React form with frontend validation
+- Backend validation using Pydantic
+- Loading, success, and error messages
+- CORS configuration
+- Swagger UI documentation
+- Organized frontend API service layer
 
 ## Project Structure
 
@@ -38,18 +21,81 @@ A full-stack Course Management application built using React and FastAPI.
 react-practice/
 ├── backend/
 │   ├── main.py
+│   ├── course_routes.py
 │   ├── models.py
 │   ├── data.py
-│   ├── course_routes.py
 │   └── requirements.txt
 ├── src/
 │   ├── components/
 │   │   ├── Header.jsx
+│   │   ├── CourseCard.jsx
 │   │   ├── CourseList.jsx
-│   │   └── CourseCard.jsx
+│   │   └── CourseForm.jsx
+│   ├── services/
+│   │   └── api.js
 │   ├── App.jsx
 │   ├── App.css
-│   ├── index.css
 │   └── main.jsx
-├── package.json
-└── README.md
+└── package.json
+```
+
+## Run the Backend
+
+```bash
+cd backend
+source venv/bin/activate
+uvicorn main:app --reload
+```
+
+FastAPI:
+
+```text
+http://127.0.0.1:8000
+```
+
+Swagger UI:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+## Run the Frontend
+
+Open another terminal in the main project folder:
+
+```bash
+npm install
+npm run dev
+```
+
+React:
+
+```text
+http://localhost:5173
+```
+
+Both applications must run at the same time.
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/courses` | Retrieve all courses |
+| GET | `/courses/{course_id}` | Retrieve one course |
+| POST | `/courses` | Create a course |
+| PUT | `/courses/{course_id}` | Update a course |
+| DELETE | `/courses/{course_id}` | Delete a course |
+
+## Validation
+
+The React form validates required fields and ensures that credit hours are between 1 and 6.
+
+FastAPI independently validates incoming data using Pydantic.
+
+## CORS
+
+CORS allows React on port 5173 to communicate with FastAPI on port 8000.
+
+## Data Storage
+
+The backend uses temporary Python lists. Data resets when the FastAPI server restarts.
