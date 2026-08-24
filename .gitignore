@@ -2,17 +2,24 @@
 node_modules/
 dist/
 
-# Python
+# Python virtual environment
 backend/venv/
-backend/__pycache__/
-backend/*.pyc
-__pycache__/
-*.pyc
+venv/
+.venv/
 
-# Environment files
+# Python cache
+__pycache__/
+backend/__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables
 .env
 .env.local
 
-# Editor and system files
+# Editor files
 .vscode/
+
+# System files
 .DS_Store
+Thumbs.db
